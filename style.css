@@ -1,0 +1,164 @@
+:root {
+    /* Palet Warna Doraemon */
+    --dora-blue: #00A0E9;
+    --dora-red: #ED1C24;
+    --dora-yellow: #FFF200;
+    --dora-white: #FFFFFF;
+    --dora-black: #333333;
+    --text-color: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Menggunakan font Comic Neue untuk kesan kartun */
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+}
+
+body {
+    background-color: #e0f7fa; /* Biru muda pucat untuk background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.doraemon-calc {
+    background-color: var(--dora-blue);
+    width: 320px;
+    height: 550px;
+    border-radius: 40px; /* Sangat bulat */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 0 rgba(0,0,0,0.1), 0 20px 30px rgba(0,0,0,0.2); /* Bayangan kartun tebal */
+    border: 8px solid white; /* Bingkai putih */
+    position: relative;
+    overflow: hidden; /* Agar kantong tidak keluar */
+}
+
+/* Bagian Layar */
+.display {
+    background-color: #b3e5fc; /* Biru langit sangat muda untuk layar */
+    color: var(--dora-black);
+    text-align: right;
+    padding: 20px;
+    font-size: 70px;
+    border-radius: 20px;
+    margin-bottom: 5px;
+    min-height: 110px;
+    position: relative;
+    border: 4px solid #81d4fa;
+}
+
+/* Dekorasi Lonceng di Layar */
+.bell {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 25px;
+    height: 25px;
+    background-color: var(--dora-yellow);
+    border-radius: 50%;
+    border: 2px solid var(--dora-black);
+}
+.bell::after { /* Lubang lonceng */
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--dora-black);
+    border-radius: 50%;
+    bottom: 4px;
+    left: 8px;
+}
+
+/* Kerah Merah */
+.collar {
+    height: 15px;
+    background-color: var(--dora-red);
+    width: 110%;
+    margin-left: -5%;
+    margin-bottom: 15px;
+    border-bottom: 3px solid #b71c1c;
+}
+
+/* Grid Tombol */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    z-index: 2; /* Di atas kantong */
+}
+
+.btn {
+    border: 3px solid var(--dora-black);
+    height: 60px;
+    width: 60px;
+    border-radius: 50%; /* Bulat sempurna */
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.1s ease;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2); /* Efek timbul */
+}
+
+.btn:active {
+    transform: translateY(3px); /* Efek ditekan */
+    box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+}
+
+/* Gaya Warna Tombol */
+
+/* Angka: Putih bulat */
+.num {
+    background-color: var(--dora-white);
+    color: var(--dora-black);
+}
+
+/* Fungsi (AC, +/-, %): Kuning */
+.func {
+    background-color: var(--dora-yellow);
+    color: var(--dora-black);
+    font-size: 22px;
+}
+
+/* Operator (+, -, *, /): Merah */
+.op {
+    background-color: var(--dora-red);
+    color: var(--dora-white);
+}
+
+/* Tombol Sama Dengan (=): Lebih besar dan menonjol */
+.eq {
+    background-color: #f44336; /* Merah sedikit berbeda */
+    font-size: 35px;
+}
+
+/* Tombol Nol Spesifik */
+.zero {
+    grid-column: span 2;
+    width: 130px;
+    border-radius: 30px; /* Oval */
+    justify-content: flex-start;
+    padding-left: 25px;
+}
+
+/* Dekorasi Kantong Ajaib di Bawah */
+.pocket {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 120px;
+    background-color: var(--dora-white);
+    border-radius: 110px 110px 0 0; /* Setengah lingkaran */
+    border: 5px solid #cccccc;
+    z-index: 1;
+    border-bottom: none;
+}
